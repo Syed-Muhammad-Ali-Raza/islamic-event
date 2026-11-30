@@ -3,65 +3,65 @@
 import Link from "next/link";
 import { Soup, Star, Landmark, Ticket, ArrowUpRight, ShieldCheck, HeartHandshake, BookOpen } from "lucide-react";
 
-export function DirectoryShowcase() {
-  const directories = [
-    {
-      title: "Free Dastarkhwan & Langar",
-      subtitle: "200+ Community Food Points",
-      description: "Verified free meal distribution centers for the needy across Lahore, Karachi, Faisalabad, and Multan.",
-      href: "/dastarkhwan",
-      icon: Soup,
-      tag: "Humanitarian",
-      gradient: "from-emerald-500/10 via-emerald-500/5 to-transparent",
-      accent: "text-emerald-700 bg-emerald-100/70 border-emerald-200",
-      cta: "Find Food Points",
-    },
-    {
-      title: "Sufi Darbars & Urs Calendar",
-      subtitle: "Historic Shrines & Saints",
-      description: "Researched annual Urs dates, saint biographies, and lunar calendar schedules across all provinces.",
-      href: "/darbars",
-      icon: Star,
-      tag: "Urs Calendar",
-      gradient: "from-amber-500/10 via-amber-500/5 to-transparent",
-      accent: "text-amber-700 bg-amber-100/70 border-amber-200",
-      cta: "View Urs Dates",
-    },
-    {
-      title: "Historic Imambargahs",
-      subtitle: "Karbalas & Heritage Sites",
-      description: "Centuries-old imambargahs, Muharram mourning spaces, and historical procession landmarks.",
-      href: "/imambargahs",
-      icon: Landmark,
-      tag: "Heritage",
-      gradient: "from-slate-500/10 via-slate-500/5 to-transparent",
-      accent: "text-slate-700 bg-slate-100/70 border-slate-200",
-      cta: "Explore Sites",
-    },
-    {
-      title: "Melas & Auqaf Calendar",
-      subtitle: "Traditional Fairs & Festivals",
-      description: "Official Punjab Auqaf Department calendar and centuries-old seasonal folk melas across Pakistan.",
-      href: "/melas",
-      icon: Ticket,
-      tag: "Auqaf Dept",
-      gradient: "from-purple-500/10 via-purple-500/5 to-transparent",
-      accent: "text-purple-700 bg-purple-100/70 border-purple-200",
-      cta: "Browse Melas",
-    },
-    {
-      title: "Shia & Sunni Scholars",
-      subtitle: "96 Biographies & Works",
-      description: "Marja, khateebs, writers and teachers with bios, works and source links, both sects in one directory.",
-      href: "/scholars",
-      icon: BookOpen,
-      tag: "Directory",
-      gradient: "from-sky-500/10 via-sky-500/5 to-transparent",
-      accent: "text-sky-700 bg-sky-100/70 border-sky-200",
-      cta: "Browse Scholars",
-    },
-  ];
+const DIRECTORIES = [
+  {
+    title: "Free Dastarkhwan & Langar",
+    subtitle: "200+ Community Food Points",
+    description: "Verified free meal distribution centers for the needy across Lahore, Karachi, Faisalabad, and Multan.",
+    href: "/dastarkhwan",
+    icon: Soup,
+    tag: "Humanitarian",
+    gradient: "from-emerald-500/10 via-emerald-500/5 to-transparent",
+    accent: "text-emerald-700 bg-emerald-100/70 border-emerald-200",
+    cta: "Find Food Points",
+  },
+  {
+    title: "Sufi Darbars & Urs Calendar",
+    subtitle: "Historic Shrines & Saints",
+    description: "Researched annual Urs dates, saint biographies, and lunar calendar schedules across all provinces.",
+    href: "/darbars",
+    icon: Star,
+    tag: "Urs Calendar",
+    gradient: "from-amber-500/10 via-amber-500/5 to-transparent",
+    accent: "text-amber-700 bg-amber-100/70 border-amber-200",
+    cta: "View Urs Dates",
+  },
+  {
+    title: "Historic Imambargahs",
+    subtitle: "Karbalas & Heritage Sites",
+    description: "Centuries-old imambargahs, Muharram mourning spaces, and historical procession landmarks.",
+    href: "/imambargahs",
+    icon: Landmark,
+    tag: "Heritage",
+    gradient: "from-slate-500/10 via-slate-500/5 to-transparent",
+    accent: "text-slate-700 bg-slate-100/70 border-slate-200",
+    cta: "Explore Sites",
+  },
+  {
+    title: "Melas & Auqaf Calendar",
+    subtitle: "Traditional Fairs & Festivals",
+    description: "Official Punjab Auqaf Department calendar and centuries-old seasonal folk melas across Pakistan.",
+    href: "/melas",
+    icon: Ticket,
+    tag: "Auqaf Dept",
+    gradient: "from-purple-500/10 via-purple-500/5 to-transparent",
+    accent: "text-purple-700 bg-purple-100/70 border-purple-200",
+    cta: "Browse Melas",
+  },
+  {
+    title: "Shia & Sunni Scholars",
+    subtitle: "96 Biographies & Works",
+    description: "Marja, khateebs, writers and teachers with bios, works and source links, both sects in one directory.",
+    href: "/scholars",
+    icon: BookOpen,
+    tag: "Directory",
+    gradient: "from-sky-500/10 via-sky-500/5 to-transparent",
+    accent: "text-sky-700 bg-sky-100/70 border-sky-200",
+    cta: "Browse Scholars",
+  },
+].sort((a, b) => a.title.localeCompare(b.title));
 
+export function DirectoryShowcase() {
   return (
     <section aria-labelledby="directories-heading" className="py-2">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
@@ -80,7 +80,7 @@ export function DirectoryShowcase() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-        {directories.map((dir) => {
+        {DIRECTORIES.map((dir) => {
           const Icon = dir.icon;
           return (
             <Link

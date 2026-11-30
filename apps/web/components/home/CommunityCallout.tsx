@@ -12,7 +12,7 @@ const POPULAR_CITIES = [
   { name: "Faisalabad", slug: "faisalabad", count: "80+" },
   { name: "Peshawar", slug: "peshawar", count: "60+" },
   { name: "Quetta", slug: "quetta", count: "40+" },
-];
+].sort((a, b) => a.name.localeCompare(b.name));
 
 export function CommunityCallout() {
   return (

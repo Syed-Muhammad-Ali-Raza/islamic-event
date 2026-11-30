@@ -7,7 +7,9 @@ import { Search, MapPin, Star, Calendar, Users, Soup, ArrowRight } from "lucide-
 import { useCities } from "@/hooks/useCities";
 import { CityCombobox } from "@/components/ui/CityCombobox";
 
-const QUICK_SEARCHES = ["Milad", "Majlis", "Mehfil-e-Naat", "Dars", "Iftar", "Quran Khwani"];
+const QUICK_SEARCHES = ["Milad", "Majlis", "Mehfil-e-Naat", "Dars", "Iftar", "Quran Khwani"].sort((a, b) =>
+  a.localeCompare(b)
+);
 
 export function HeroSection() {
   const router = useRouter();

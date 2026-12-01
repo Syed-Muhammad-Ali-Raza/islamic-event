@@ -10,8 +10,12 @@ import {
 import { prisma } from "../src/config/prisma";
 import { runEventReminders } from "../src/services/reminder.service";
 
+// Keep non-reminder fixtures outside the 24h reminder window on every run date.
+const farFutureDate = () =>
+  new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
 async function createApprovedEvent(
-  date = "2026-12-01"
+  date = farFutureDate()
 ): Promise<{ event: { id: string; slug: string; title: string }; admin: TestUser; organizer: TestUser }> {
   const admin = await createAdmin("checkin-admin");
   const organizer = await registerUser("checkin-org");
@@ -101,7 +105,7 @@ describe("RSVP notifications", () => {
   });
 
   it("does not remind for events further than 24 hours away", async () => {
-    const { event } = await createApprovedEvent("2027-06-01");
+    const { event } = await createApprovedEvent(farFutureDate());
     const attendee = await registerUser("checkin-far");
     await rsvpAs(event.id, attendee, "ATTENDING");
 

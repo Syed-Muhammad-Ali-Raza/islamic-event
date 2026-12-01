@@ -13,7 +13,7 @@ const FILTER_TABS = [
   { label: "Milad & Naat", slug: "milad-mehfil-e-naat" },
   { label: "Majlis & Jaloos", slug: "majlis-jaloos" },
   { label: "Dars & Quran", slug: "dars-quran-khwani" },
-];
+].sort((a, b) => a.label.localeCompare(b.label));
 
 export function FeaturedEvents() {
   const [activeTab, setActiveTab] = useState<string | undefined>(undefined);
